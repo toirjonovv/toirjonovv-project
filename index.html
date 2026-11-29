@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yulduz o’quv markazi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<!-- YUQORI QISM: logo va menyu -->
+<header>
+  <a class="logo" href="#"><i></i>Ozodbek</a>
+  <nav><a href="#kurslar">Kurslar</a><a href="#ustozlar">O’qituvchilar</a><a href="#yozilish">Yozilish</a></nav>
+</header>
+
+<!-- BOSH QISM -->
+<div class="hero">
+  <div>
+    <h1>Kelajagingizni bugun o’rganishdan boshlang</h1>
+    <p class="lead">Ozodbek o’quv markazida tajribali o’qituvchilar bilan dasturlash, ingliz tili va matematikani amaliy o’rganing. Yangi guruhlar har oy ochiladi.</p>
+    <a class="btn" href="#yozilish">Kursga yozilish</a>
+  </div>
+  <div class="art" aria-hidden="true"><div class="a"></div><div class="b"></div><div class="c"></div><b>O’rgan.<br>Rivojlan.</b></div>
+</div>
+
+<!-- RAQAMLAR: data-to="500" - sanab boriladigan son -->
+<div class="stats rv">
+  <div class="stat"><strong data-to="0">0</strong><span>o’quvchi</span></div>
+  <div class="stat"><strong data-to="0">0</strong><span>o’qituvchi</span></div>
+  <div class="stat"><strong data-to="0">0</strong><span>yo’nalish</span></div>
+  <div class="stat"><strong data-to="0">0</strong><span>yillik tajriba</span></div>
+</div>
+
+<!-- KURSLAR -->
+<section id="kurslar" class="rv">
+  <h2>Kurslarimiz</h2>
+  <p class="sub">Qiziqqan kursingiz ustiga olib boring.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">💻</div><h3>Dasturlash</h3><p>HTML, CSS va JavaScript bilan o’z saytingizni yasashni o’rganing.</p><div class="meta"><span>6 oy</span><span>300 000 so’m</span></div></div>
+    <div class="card"><div class="ic">🌍</div><h3>Ingliz tili</h3><p>Gapirish, tinglash va IELTS uchun tayyorgarlik.</p><div class="meta"><span>5 oy</span><span>300 000 so’m</span></div></div>
+    <div class="card"><div class="ic">📐</div><h3>Matematika</h3><p>Maktab dasturi va abituriyentlar uchun tushunarli darslar.</p><div class="meta"><span>8 oy</span><span>300 000 so’m</span></div></div>
+    <div class="card"><div class="ic">🎨</div><h3>Grafik dizayn</h3><p>Logotip, poster va ijtimoiy tarmoq dizaynlari.</p><div class="meta"><span>4 oy</span><span>300 000 so’m</span></div></div>
+  </div>
+</section>
+
+<!-- O'QITUVCHILAR -->
+<section id="ustozlar" class="rv">
+  <h2>O’qituvchilarimiz</h2>
+  <p class="sub">Namuna ismlar, haqiqiy ma’lumot bilan almashtiriladi.</p>
+  <div class="grid">
+    <div class="card"><div class="av">O</div><h3>Ozodbek Toirjonov</h3><p>Dasturlash o’qituvchisi, 5 yillik tajriba.</p></div>
+    <div class="card"><div class="av">O</div><h3>Ozodbek Toirjonov</h3><p>Ingliz tili, IELTS 7.5.</p></div>
+    <div class="card"><div class="av">O</div><h3>Ozodbek Toirjonov</h3><p>Matematika o’qituvchisi, 8 yillik tajriba.</p></div>
+  </div>
+</section>
+
+<!-- YOZILISH FORMASI -->
+<section id="yozilish" class="rv">
+  <h2>Kursga yoziling</h2>
+  <p class="sub">Ma’lumotlaringizni qoldiring, biz siz bilan bog’lanamiz.</p>
+  <div class="fm">
+    <label>Ismingiz<input id="n" type="text" placeholder="Ism familiya" autocomplete="name"></label>
+    <label>Telefon raqam<input id="p" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+    <label>Kurs<select id="c"><option>Dasturlash</option><option>Ingliz tili</option><option>Matematika</option><option>Grafik dizayn</option></select></label>
+    <button class="btn y" id="go" type="button">Yuborish</button>
+    <div id="ok" role="status"></div>
+  </div>
+</section>
+
+<!-- PASTKI QISM -->
+<footer>© Ozodbek o’quv markazi  Yasagan: Ozodbek Toirjonov.</footer>
+</div>
+<!-- JavaScript fayllari: animatsiya.js - raqamlar va scroll, forma.js - forma -->
+<script src="animatsiya.js"></script>
+<script src="forma.js"></script>
+</body>
+</html>

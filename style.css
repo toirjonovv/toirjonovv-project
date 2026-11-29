@@ -1,0 +1,65 @@
+/* 1) RANGLAR: bu yerda hamma ranglar o'zgaruvchi qilib berilgan.
+   Rangni almashtirmoqchi bo'lsangiz, faqat shu joyni o'zgartiring. */
+:root{--bg:#F0F7F4;--surface:#fff;--ink:#0F2A25;--muted:#47625B;--line:#CFE2DB;--g:#0E7A66;--g2:#0A5A4B;--y:#FFC93C;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1B18;--surface:#12282A;--ink:#E6F5F0;--muted:#9CB9B1;--line:#21403B;--g:#3FD1B3;--g2:#7CE3CC;--on:#0B1B18}}
+:root[data-theme="dark"]{--bg:#0B1B18;--surface:#12282A;--ink:#E6F5F0;--muted:#9CB9B1;--line:#21403B;--g:#3FD1B3;--g2:#7CE3CC;--on:#0B1B18}
+/* 2) UMUMIY SOZLAMALAR: sahifa shrifti, foni va matn rangi */
+html{color-scheme:light dark;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+/* 3) SARLAVHA (yuqoridagi logo va menyu) */
+header{padding:1.1rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{font:700 1.15rem Unbounded,sans-serif;text-decoration:none;display:flex;gap:.5rem;align-items:center}
+.logo i{display:inline-block;width:1.5rem;height:1.5rem;background:var(--y);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);transition:transform .8s}
+.logo:hover i{transform:rotate(360deg) scale(1.2)}
+nav{display:flex;gap:1.25rem;font-weight:500}nav a{text-decoration:none;color:var(--muted);transition:color .2s}nav a:hover{color:var(--g)}
+/* 4) BOSH QISM (hero): chapda matn, o'ngda rasm */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:2.5rem 0 4rem}
+h1{font-size:clamp(2rem,5.4vw,3.6rem);font-weight:700}
+.lead{color:var(--muted);margin:1.1rem 0 1.6rem;max-width:32rem}
+/* 5) TUGMALAR: sichqoncha ustiga kelsa ko'tariladi va aylanadi */
+.btn{display:inline-block;background:var(--g);color:var(--on);padding:.9rem 1.5rem;border-radius:.8rem;font-weight:700;text-decoration:none;border:0;font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .25s,background .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--g2);box-shadow:0 12px 24px -12px var(--g)}
+.btn.y{background:var(--y);color:#0F2A25}
+/* 6) ANIMATSIYALI SHAKLLAR: @keyframes fl - yuqoriga-pastga suzish */
+.art{position:relative;aspect-ratio:1;max-width:360px;margin:auto;width:100%}
+.art div{position:absolute;border-radius:1.4rem;transition:transform .6s}
+.art .a{inset:8% 22% 30% 0;background:var(--g);animation:fl 6s ease-in-out infinite}
+.art .b{inset:36% 0 4% 30%;background:var(--y);animation:fl 7s ease-in-out -2s infinite}
+.art .c{inset:0 0 62% 62%;background:var(--g2);border-radius:50%;animation:fl 5s ease-in-out -1s infinite}
+.art:hover .a{transform:rotate(-8deg)}.art:hover .b{transform:rotate(8deg)}.art:hover .c{transform:scale(1.2)}
+.art b{position:absolute;inset:0;display:grid;place-items:center;font:700 1.3rem Unbounded,sans-serif;color:var(--on);text-align:center;pointer-events:none;z-index:2}
+@keyframes fl{50%{translate:0 -12px}}
+/* 7) RAQAMLAR (500 o'quvchi va h.k.) */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.2rem;transition:transform .3s,border-color .3s}
+.stat:hover{transform:rotate(-2deg) scale(1.04);border-color:var(--g)}
+.stat strong{display:block;font:700 2rem Unbounded,sans-serif;color:var(--g)}.stat span{color:var(--muted);font-size:.95rem}
+/* 8) BO'LIMLAR VA KARTALAR (kurslar, o'qituvchilar) */
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:.6rem}.sub{color:var(--muted);margin:0 0 2rem;max-width:36rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.3rem;transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.card:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--g);box-shadow:0 18px 34px -22px var(--g)}
+.ic{width:3rem;height:3rem;border-radius:.9rem;background:var(--y);display:grid;place-items:center;font-size:1.5rem;margin-bottom:.9rem;transition:transform .5s}
+.card:hover .ic{transform:rotate(360deg)}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}.card p{margin:0;color:var(--muted);font-size:.96rem}
+.meta{display:flex;justify-content:space-between;margin-top:.9rem;font-weight:700;color:var(--g);font-size:.95rem}
+.av{width:3.6rem;height:3.6rem;border-radius:50%;background:var(--g);color:var(--on);display:grid;place-items:center;font:700 1.2rem Unbounded,sans-serif;margin-bottom:.8rem;transition:transform .5s,background .3s}
+.card:hover .av{transform:rotate(-360deg);background:var(--y);color:#0F2A25}
+/* 9) YOZILISH FORMASI */
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:1.2rem;padding:1.5rem;max-width:520px;display:grid;gap:.9rem}
+label{font-weight:700;font-size:.95rem;display:grid;gap:.35rem}
+input,select{font:inherit;padding:.8rem 1rem;border-radius:.7rem;border:2px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s,transform .2s}
+input:focus,select:focus{border-color:var(--g);outline:none;transform:scale(1.01)}
+#ok{display:none;background:var(--y);color:#0F2A25;padding:.9rem 1rem;border-radius:.7rem;font-weight:700}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+/* 10) SCROLL ANIMATSIYASI: .rv elementlar pastdan chiqib keladi */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* 11) TELEFON UCHUN MOSLASHUV */
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:1rem}nav{display:none}.art{max-width:260px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
